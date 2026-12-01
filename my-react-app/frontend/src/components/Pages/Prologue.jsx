@@ -2,7 +2,7 @@ import { useState } from 'react'
 import prologueRoom from '../../assets/placeholder prologue room.png'
 import ClueObject from '../ClueObject.jsx'
 import DialogueBox from '../DialogueBox.jsx'
-import { Link } from 'react-router'
+import RoomExit from '../RoomExit.jsx'
 
 const dialogue = [
   'TBD 1',
@@ -60,36 +60,9 @@ function Prologue() {
           onClick={() => toggleClue('watch')}
         />
         
-        <Link
-          to="/Upstairs"
-          className="clue-object room-exit"
-          style={{ left: '75%', top: '48%' }}
-        >
-          <span className="clue-object__marker" aria-hidden="true">↑</span>
-          <span className="clue-object__label">Staircase</span>
-          <span className="clue-object__description">Go upstairs</span>
-        </Link>
-
-        <Link
-          to="/Room1"
-          className="clue-object room-exit"
-          style={{ left: '43%', top: '55%' }}
-        >
-          <span className="clue-object__marker" aria-hidden="true">↑</span>
-          <span className="clue-object__label">Door</span>
-          <span className="clue-object__description">Go to the next Room </span>
-        </Link>
-    
-          <Link
-          to="/Room2"
-          className="clue-object room-exit"
-          style={{ left: '10%', top: '60%' }}
-        >
-          <span className="clue-object__marker" aria-hidden="true">↑</span>
-          <span className="clue-object__label">Broken Door</span>
-          <span className="clue-object__description">Go to the next Room </span>
-        </Link>
-        
+        <RoomExit to="upstairs" x={75} y={48} marker="↑" description="Go upstairs" />
+        <RoomExit to="mainHall" x={43} y={55} description="Go through the door" />
+        <RoomExit to="kitchen" x={10} y={60} description="Go through the broken door" />
       </section>
 
       <DialogueBox

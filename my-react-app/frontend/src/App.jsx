@@ -4,9 +4,15 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import Prologue from './components/Pages/Prologue.jsx'
-import Room1 from './components/Pages/Room1.jsx'
-import Room2 from './components/Pages/Room2.jsx'
 import UpStairs from './components/Pages/UpStairs.jsx'
+import Bedroom from './components/Pages/Bedroom.jsx'
+import Balcony from './components/Pages/Balcony.jsx'
+import Kitchen from './components/Pages/Kitchen.jsx'
+import Backyard from './components/Pages/Backyard.jsx'
+import MainHall from './components/Pages/MainHall.jsx'
+import Basement from './components/Pages/Basement.jsx'
+import DiningRoom from './components/Pages/DiningRoom.jsx'
+import LivingRoom from './components/Pages/LivingRoom.jsx'
 
 function Home() {
   const navigate = useNavigate()
@@ -42,9 +48,15 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/Prologue" element={<Prologue />} />
-        <Route path="/Room1" element={<Room1 />} />
-        <Route path="/Room2" element={<Room2 />} />
-        <Route path="/UpStairs" element={<UpStairs />} />
+        <Route path="/upstairs" element={<UpStairs />} />
+        <Route path="/bedroom" element={<Bedroom />} />
+        <Route path="/balcony" element={<Balcony />} />
+        <Route path="/kitchen" element={<Kitchen />} />
+        <Route path="/backyard" element={<Backyard />} />
+        <Route path="/mainHall" element={<MainHall />} />
+        <Route path="/basement" element={<Basement />} />
+        <Route path="/diningRoom" element={<DiningRoom />} />
+        <Route path="/livingRoom" element={<LivingRoom />} />
       </Routes>
     </BrowserRouter>
   )

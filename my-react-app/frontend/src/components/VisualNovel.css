@@ -263,3 +263,18 @@
     align-self: flex-end;
   }
 }
+
+.room-back {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border: 1px solid rgba(182, 154, 247, 0.55);
+  border-radius: 6px;
+  color: #f4f1fa;
+  text-decoration: none;
+  background: rgba(15, 17, 22, 0.94);
+}
+
+.room-back:hover {
+  border-color: #b69af7;
+  background: #633fa3;
+}
