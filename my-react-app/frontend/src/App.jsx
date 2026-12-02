@@ -1,6 +1,42 @@
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router'
+import heroImg from './assets/hero.png'
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+//import Nav from './components/Nav'
+//import Prologue from './components/Pages/Prologue.jsx'
 
+function Home() {
+  const navigate = useNavigate()
+
+  const handleStartGame = () => {
+    navigate('/Prologue')
+  }
+
+  return (
+    <section id="center">
+      <div className="hero">
+        <img
+          src={heroImg}
+          className="base"
+          width="170"
+          height="179"
+          alt=""
+        />
+      </div>
+
+      <h1>Murder Mystery Game</h1>
+
+      <button
+        type="button"
+        className="counter"
+        onClick={handleStartGame}
+      >
+        Start Game
+      </button>
+    </section>
+  )
+}
+  
 const STORAGE_KEY = 'dialogue-scene-v1'
 
 const COLORS = ['#e86a5c', '#5c9ee8', '#e8c35c', '#7ed08a', '#b887e8', '#e887c4']
@@ -64,13 +100,16 @@ function shrinkImage(file, maxSize = 1600) {
 
 function BackgroundPicker({ background, setBackground }) {
   const input = useRef(null)
+
   const onFile = async (file) => {
     if (!file) return
     setBackground(await shrinkImage(file))
   }
+
   return (
     <section className="panel bg-panel">
       <h2>Background</h2>
+
       <div className="bg-row">
         <div
           className="bg-drop"
@@ -80,9 +119,14 @@ function BackgroundPicker({ background, setBackground }) {
             e.preventDefault()
             onFile(e.dataTransfer.files[0])
           }}
-          style={background ? { backgroundImage: `url(${background})` } : undefined}
+          style={
+            background
+              ? { backgroundImage: `url(${background})` }
+              : undefined
+          }
         >
           {!background && <span>Drop an image or click</span>}
+
           <input
             type="file"
             accept="image/*"
@@ -91,9 +135,16 @@ function BackgroundPicker({ background, setBackground }) {
             onChange={(e) => onFile(e.target.files[0])}
           />
         </div>
-        <button onClick={() => input.current?.click()}>Choose image…</button>
+
+        <button onClick={() => input.current?.click()}>
+          Choose image…
+        </button>
+
         {background && (
-          <button className="danger" onClick={() => setBackground('')}>
+          <button
+            className="danger"
+            onClick={() => setBackground('')}
+          >
             Remove
           </button>
         )}
@@ -102,6 +153,17 @@ function BackgroundPicker({ background, setBackground }) {
   )
 }
 
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/Prologue" element={<h1>Prologue Test</h1>} />
+        <Route path="/Dialogue" element={<DialogueScene />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
 function Portrait({ character, active, dimmed }) {
   return (
     <div
@@ -414,7 +476,7 @@ function ScriptEditor({ characters, lines, setLines, index, setIndex }) {
   )
 }
 
-function App() {
+function DialogueScene() {
   const [initial] = useState(loadState)
   const [characters, setCharacters] = useState(initial.characters)
   const [lines, setLines] = useState(initial.lines)
