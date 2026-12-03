@@ -2,6 +2,7 @@ import { useState } from 'react'
 import prologueRoom from '../../assets/placeholder prologue room.png'
 import ClueObject from '../ClueObject.jsx'
 import DialogueBox from '../DialogueBox.jsx'
+import RoomExit from '../RoomExit.jsx'
 
 const dialogue = [
   'TBD 1',
@@ -58,6 +59,10 @@ function Prologue() {
           discovered={discoveredClues.includes('watch')}
           onClick={() => toggleClue('watch')}
         />
+        
+        <RoomExit to="upstairs" x={75} y={48} marker="↑" description="Go upstairs" />
+        <RoomExit to="mainHall" x={43} y={55} description="Go through the door" />
+        <RoomExit to="kitchen" x={10} y={60} description="Go through the broken door" />
       </section>
 
       <DialogueBox

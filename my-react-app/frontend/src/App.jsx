@@ -4,6 +4,16 @@ import { useEffect, useRef, useState } from 'react'
 import './App.css'
 //import Nav from './components/Nav'
 //import Prologue from './components/Pages/Prologue.jsx'
+import Prologue from './components/Pages/Prologue.jsx'
+import UpStairs from './components/Pages/UpStairs.jsx'
+import Bedroom from './components/Pages/Bedroom.jsx'
+import Balcony from './components/Pages/Balcony.jsx'
+import Kitchen from './components/Pages/Kitchen.jsx'
+import Backyard from './components/Pages/Backyard.jsx'
+import MainHall from './components/Pages/MainHall.jsx'
+import Basement from './components/Pages/Basement.jsx'
+import DiningRoom from './components/Pages/DiningRoom.jsx'
+import LivingRoom from './components/Pages/LivingRoom.jsx'
 
 function Home() {
   const navigate = useNavigate()
@@ -160,6 +170,16 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/Prologue" element={<h1>Prologue Test</h1>} />
         <Route path="/Dialogue" element={<DialogueScene />} />
+        <Route path="/Prologue" element={<Prologue />} />
+        <Route path="/upstairs" element={<UpStairs />} />
+        <Route path="/bedroom" element={<Bedroom />} />
+        <Route path="/balcony" element={<Balcony />} />
+        <Route path="/kitchen" element={<Kitchen />} />
+        <Route path="/backyard" element={<Backyard />} />
+        <Route path="/mainHall" element={<MainHall />} />
+        <Route path="/basement" element={<Basement />} />
+        <Route path="/diningRoom" element={<DiningRoom />} />
+        <Route path="/livingRoom" element={<LivingRoom />} />
       </Routes>
     </BrowserRouter>
   )

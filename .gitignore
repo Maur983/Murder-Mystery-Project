@@ -1,6 +1,7 @@
 # macOS
 .DS_Store
-
+.vscode
+.exec
 
 # Frontend 
 frontend/node_modules/
