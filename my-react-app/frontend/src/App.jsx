@@ -168,7 +168,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/Prologue" element={<h1>Prologue Test</h1>} />
+        <Route path="/Prologue_test" element={<h1>Prologue Test</h1>} />
         <Route path="/Dialogue" element={<DialogueScene />} />
         <Route path="/Prologue" element={<Prologue />} />
         <Route path="/upstairs" element={<UpStairs />} />
