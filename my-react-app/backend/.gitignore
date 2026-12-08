@@ -1,0 +1,15 @@
+# Build & vcpkg generated folders
+build/
+vcpkg_installed/
+
+# CMake & vcpkg configuration files
+CMakeLists.txt
+CMakeUserPresets.json
+vcpkg.json
+vcpkg-configuration.json
+
+# Compiled executables and object files
+*.exe
+*.obj
+*.o
+*.out
