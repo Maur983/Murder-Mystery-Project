@@ -10,3 +10,6 @@ vcpkg-configuration.json
 
 # Compiled executables and object files
 *.exe
+*.obj
+*.o
+*.out
