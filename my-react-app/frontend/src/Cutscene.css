@@ -1,0 +1,164 @@
+/* Self-contained: every class is prefixed with cs- so it won't clash with the rest of the game. */
+
+.cs-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  box-sizing: border-box;
+  user-select: none;
+  color: #fff;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(192, 132, 252, 0.18), transparent 60%),
+    linear-gradient(#232634, #14151b);
+}
+
+.cs-stage.has-bg {
+  background-size: cover;
+  background-position: center;
+}
+
+.cs-stage *,
+.cs-stage *::before,
+.cs-stage *::after {
+  box-sizing: border-box;
+}
+
+.cs-cast {
+  position: absolute;
+  bottom: 8%;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 88%;
+  max-width: 48%;
+}
+
+.cs-cast.left {
+  left: 8%;
+}
+
+.cs-cast.right {
+  right: 8%;
+  flex-direction: row-reverse;
+}
+
+.cs-portrait {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  transition: filter 0.25s, transform 0.25s;
+}
+
+.cs-portrait img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.cs-portrait.dimmed {
+  filter: brightness(0.78) saturate(0.85);
+}
+
+.cs-portrait.active {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 0 14px var(--c));
+}
+
+.cs-placeholder {
+  height: 80%;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  border: 2px dashed var(--c);
+  border-radius: 12px;
+}
+
+.cs-dialogue {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 9%;
+  min-height: 20%;
+  padding: 22px 28px 16px;
+  background: rgba(10, 11, 16, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.cs-dialogue p {
+  margin: 0;
+  font-size: clamp(15px, 2.2vw, 20px);
+  line-height: 1.5;
+  color: #fff;
+  min-height: 3em;
+  letter-spacing: normal;
+}
+
+.cs-dialogue .narration {
+  font-style: italic;
+  color: #c9ccd8;
+}
+
+.cs-nametag {
+  position: absolute;
+  top: -16px;
+  left: 20px;
+  padding: 2px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #111;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.cs-next {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  font-size: 14px;
+  color: #fff;
+  animation: cs-bob 0.9s ease-in-out infinite;
+}
+
+@keyframes cs-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.cs-controls {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.cs-controls button {
+  padding: 2px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #d7d9e0;
+  background: #262932;
+  border: 1px solid #343845;
+  border-radius: 6px;
+}
+
+.cs-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
