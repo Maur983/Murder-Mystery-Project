@@ -5,8 +5,8 @@ import DialogueBox from '../DialogueBox.jsx'
 import RoomExit from '../RoomExit.jsx'
 
 const dialogue = [
-  'TBD 1',
-  'TBD 2',
+  'I\'ve arrived at the scene of the last crime. Looks like it\'s been abandoned for some time now',
+  '',
   'TBD 3' // Can add more here if prologue needs more dialogue 
 ]
 
